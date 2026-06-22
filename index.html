@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Saúde 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&family=Lora:ital,wght@0,600;1,400&display=swap');
+:root{
+  --bg:#f0f4ff;--bg2:#fff;--bg3:#f7f9ff;--card:#fff;
+  --bdr:#e2e8f7;--bdr2:#d0d8ef;
+  --acc:#5b7ff0;--acc2:#9b6cf5;--acc-lt:#eef1ff;
+  --grn:#1bb87a;--grn-lt:#e8faf3;
+  --red:#e84c4c;--red-lt:#fef0f0;
+  --yel:#e8a020;--yel-lt:#fff8ec;
+  --org:#f07840;--org-lt:#fff3ee;
+  --tel:#1eaadc;--tel-lt:#e8f7fd;
+  --teal2:#0e9e68;
+  --mint:#d1fae5;--mint2:#059669;
+  --txt:#1a2040;--txt2:#5a6480;--txt3:#9ba3be;
+  --sh:0 2px 12px rgba(60,80,160,.08);
+  --r:16px;--rs:10px;--rss:7px;
+  --fn:'Nunito',sans-serif;--fn2:'Lora',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg)}
+body{font-family:var(--fn);color:var(--txt);display:flex;flex-direction:column;max-width:480px;margin:0 auto}
+/* HEADER */
+.hdr{background:var(--bg2);border-bottom:1px solid var(--bdr);padding:13px 18px 10px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--sh)}
+.hdr-l{display:flex;flex-direction:column}
+.hdr-t{font-family:var(--fn2);font-size:19px;color:var(--txt);font-weight:600}
+.hdr-t span{font-style:italic;color:var(--acc)}
+.hdr-s{font-size:11px;color:var(--txt3);margin-top:1px;font-weight:600}
+.hdr-badge{font-size:11.5px;font-weight:800;color:var(--acc);background:var(--acc-lt);padding:4px 11px;border-radius:20px}
+/* SCROLL */
+.scr{flex:1;overflow-y:auto;overflow-x:hidden;padding:13px 13px 76px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--bg2);border-top:1px solid var(--bdr);display:flex;z-index:200;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgba(60,80,160,.07)}
+.nb{flex:1;border:none;background:none;color:var(--txt3);font-family:var(--fn);font-size:8.5px;font-weight:700;padding:9px 2px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .2s;text-transform:uppercase;letter-spacing:.2px}
+.nb .ni{font-size:18px;line-height:1}
+.nb.on{color:var(--acc)}
+/* SECTIONS */
+.sec{display:none}.sec.on{display:block}
+/* TOAST */
+.toast{position:fixed;top:64px;right:13px;background:var(--grn);color:#fff;font-size:11px;font-weight:800;padding:5px 13px;border-radius:20px;opacity:0;transition:opacity .3s;z-index:500;pointer-events:none}
+.toast.on{opacity:1}
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:14px;margin-bottom:11px;box-shadow:var(--sh)}
+.ct{font-size:10.5px;font-weight:800;color:var(--txt3);text-transform:uppercase;letter-spacing:.9px;margin-bottom:11px;display:flex;align-items:center;gap:7px}
+.ct em{font-size:14px;font-style:normal}
+.ct-ln{flex:1;height:1px;background:var(--bdr);margin-left:3px}
+/* DATE NAV */
+.dnav{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r);padding:11px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;box-shadow:var(--sh)}
+.darr{background:var(--acc-lt);border:none;color:var(--acc);font-size:20px;cursor:pointer;padding:5px 11px;line-height:1;border-radius:var(--rs);font-weight:900;flex-shrink:0;transition:all .15s}
+.darr:active{background:var(--acc);color:#fff}
+.dinfo{flex:1;text-align:center}
+.dbig{font-family:var(--fn2);font-size:28px;color:var(--txt);line-height:1;font-weight:600}
+.dsub{font-size:12px;color:var(--txt2);margin-top:2px;font-weight:600}
+/* CHECKLIST */
+.ci{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--bdr);cursor:pointer;user-select:none}
+.ci:last-child{border-bottom:none;padding-bottom:0}
+.ci:first-child{padding-top:0}
+.cb{width:23px;height:23px;border-radius:7px;border:2px solid var(--bdr2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .15s;background:var(--bg3)}
+.ci.ck .cb{background:var(--grn);border-color:var(--grn);color:#fff}
+.cl{font-size:13.5px;color:var(--txt);flex:1;line-height:1.3;font-weight:500}
+.ci.ck .cl{color:var(--txt3);text-decoration:line-through}
+.grp-lbl{font-size:9.5px;color:var(--acc2);font-weight:800;text-transform:uppercase;letter-spacing:.9px;padding:10px 0 3px;display:flex;align-items:center;gap:6px}
+.grp-lbl::before{content:'';flex:0 0 3px;height:11px;background:var(--acc2);border-radius:2px}
+/* DIET OPTIONS */
+.diet-opts{display:grid;gap:7px}
+.dopt{display:flex;align-items:center;gap:11px;padding:11px 13px;border:2px solid var(--bdr);border-radius:var(--rs);cursor:pointer;transition:all .15s;background:var(--bg3)}
+.dopt-ico{font-size:20px;flex-shrink:0}
+.dopt-txt{flex:1}
+.dopt-ttl{font-size:13px;font-weight:700;color:var(--txt)}
+.dopt-sub{font-size:11px;color:var(--txt3);margin-top:1px}
+.dopt.dok{border-color:var(--grn);background:var(--grn-lt)}.dopt.dok .dopt-ttl{color:var(--grn)}
+.dopt.dctrl{border-color:var(--yel);background:var(--yel-lt)}.dopt.dctrl .dopt-ttl{color:var(--yel)}
+.dopt.dtot{border-color:var(--red);background:var(--red-lt)}.dopt.dtot .dopt-ttl{color:var(--red)}
+.dopt.dcons{border-color:var(--mint2);background:var(--mint)}.dopt.dcons .dopt-ttl{color:var(--mint2)}
+/* WATER */
+.wgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wb{background:var(--bg3);border:2px solid var(--bdr);border-radius:var(--rs);padding:12px 4px;text-align:center;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:4px}
+.wb .wd{font-size:24px}
+.wb .wl{font-size:11px;color:var(--txt3);font-weight:700}
+.wb.wk{background:var(--tel-lt);border-color:var(--tel)}.wb.wk .wl{color:var(--tel)}
+.wtot{text-align:center;margin-top:9px;font-size:12.5px;color:var(--txt2);font-weight:600}
+.wtot span{color:var(--tel);font-weight:800}
+/* GYM */
+.gym-row{display:flex;gap:9px}
+.gbtn{flex:1;background:var(--bg3);border:2px solid var(--bdr);border-radius:var(--rs);padding:12px 8px;text-align:center;cursor:pointer;transition:all .15s;font-size:13px;font-family:var(--fn);font-weight:700;color:var(--txt2)}
+.gbtn.gok{border-color:var(--grn);color:var(--grn);background:var(--grn-lt)}
+.gbtn.gno{border-color:var(--red);color:var(--red);background:var(--red-lt)}
+.gym-wi{margin-top:9px;text-align:center;font-size:12px;font-weight:700;padding:7px 12px;border-radius:var(--rss)}
+/* MACROS */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mitem{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--rs);padding:10px 11px;transition:opacity .2s}
+.mitem.mfull{grid-column:span 2}
+.mitem.disabled{opacity:.45;pointer-events:none}
+.mlbl{font-size:9.5px;color:var(--txt3);font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;display:flex;justify-content:space-between;align-items:center}
+.mtgt{color:var(--acc);font-weight:700}
+.minput{width:100%;background:transparent;border:none;color:var(--txt);font-family:var(--fn);font-size:20px;font-weight:800;outline:none;padding:2px 0}
+.minput::placeholder{color:var(--bdr2)}
+.mbar{height:4px;background:var(--bdr);border-radius:2px;margin-top:6px;overflow:hidden}
+.mbarf{height:100%;border-radius:2px;transition:width .3s}
+.mstatus{font-size:10px;font-weight:800;margin-top:4px}
+.ms-ok{color:var(--grn)}.ms-hi{color:var(--red)}.ms-lo{color:var(--yel)}
+/* OVERLAY MESSAGES */
+.macro-msg{border-radius:var(--rs);padding:10px 13px;text-align:center;font-size:12px;font-weight:700;margin-bottom:8px}
+.macro-msg-red{background:var(--red-lt);border:1.5px dashed var(--red);color:var(--red)}
+.macro-msg-grn{background:var(--mint);border:1.5px dashed var(--mint2);color:var(--mint2)}
+/* FORMS */
+.flbl{font-size:10.5px;color:var(--txt3);font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.finput,.fsel,.ftxt{width:100%;background:var(--bg3);border:1.5px solid var(--bdr);border-radius:var(--rs);padding:10px 12px;color:var(--txt);font-family:var(--fn);font-size:14.5px;font-weight:600;outline:none;transition:border .15s}
+.finput:focus,.fsel:focus,.ftxt:focus{border-color:var(--acc)}
+.fsel option{background:var(--bg2)}
+.ftxt{resize:vertical;min-height:68px}
+.frow{margin-bottom:10px}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn{width:100%;padding:13px;border:none;border-radius:var(--rs);color:#fff;font-family:var(--fn);font-size:14px;font-weight:800;cursor:pointer;transition:all .15s;letter-spacing:.3px;box-shadow:0 2px 8px rgba(91,127,240,.22)}
+.btn:active{transform:scale(.98)}
+.btn-a{background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.btn-g{background:linear-gradient(135deg,var(--grn),#0fa360)}
+.btn-d{padding:5px 11px;background:var(--red-lt);border:1.5px solid rgba(232,76,76,.3);border-radius:var(--rss);color:var(--red);font-family:var(--fn);font-size:11px;font-weight:700;cursor:pointer;width:auto}
+/* ALERT BOXES */
+.abox{border-radius:var(--rs);padding:10px 13px;margin-bottom:8px;font-size:12.5px;font-weight:600;line-height:1.5}
+.ab-ok{background:var(--grn-lt);border:1.5px solid rgba(27,184,122,.3);color:var(--grn)}
+.ab-warn{background:var(--yel-lt);border:1.5px solid rgba(232,160,32,.3);color:var(--yel)}
+.ab-crit{background:var(--red-lt);border:1.5px solid rgba(232,76,76,.3);color:var(--red)}
+.ab-info{background:var(--acc-lt);border:1.5px solid rgba(91,127,240,.3);color:var(--acc)}
+.ab-cons{background:var(--mint);border:1.5px solid rgba(5,150,105,.3);color:var(--mint2)}
+/* MONTH TABS */
+.mtabs{display:flex;overflow-x:auto;gap:7px;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.mtabs::-webkit-scrollbar{display:none}
+.mtab{flex-shrink:0;padding:7px 15px;background:var(--bg2);border:1.5px solid var(--bdr);border-radius:20px;color:var(--txt2);font-size:12px;font-weight:700;cursor:pointer;font-family:var(--fn);transition:all .15s}
+.mtab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+/* CALENDAR */
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.chdr{text-align:center;font-size:9px;font-weight:800;color:var(--txt3);text-transform:uppercase;padding:4px 0;letter-spacing:.4px}
+.cday{aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:var(--bg3);border:1.5px solid transparent;transition:all .15s}
+.cday .cn{font-size:11.5px;font-weight:700;color:var(--txt2)}
+.cday .cdots{display:flex;gap:2px;margin-top:2px;height:5px;align-items:center}
+.cday .cdots span{width:4px;height:4px;border-radius:50%}
+.cday.ctoday{border-color:var(--acc);background:var(--acc-lt)}.cday.ctoday .cn{color:var(--acc)}
+.cday.cperf{border-color:var(--grn);background:var(--grn-lt)}.cday.cperf .cn{color:var(--grn)}
+.cday.cfuro{border-color:var(--yel)}.cday.cfuro .cn{color:var(--yel)}
+.cday.cftot{border-color:var(--red);background:var(--red-lt)}.cday.cftot .cn{color:var(--red)}
+.cday.ccons{border-color:var(--mint2);background:var(--mint)}.cday.ccons .cn{color:var(--mint2)}
+.cday.cdata{background:var(--acc-lt)}
+.cday.cempty{background:transparent;border:none;cursor:default;pointer-events:none}
+.cday.cfut{opacity:.3;cursor:default;pointer-events:none}
+/* INJECTION LOG */
+.ilog{padding:12px;background:var(--bg3);border-radius:var(--rs);border-left:3.5px solid var(--acc2);margin-bottom:8px}
+.ilog-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.ilog-date{font-size:11px;color:var(--txt3);font-weight:700}
+.ilog-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.ilog-side{font-size:13px;font-weight:700;color:var(--txt)}
+.ilog-dose{font-size:12.5px;color:var(--acc2);font-weight:800;background:rgba(155,108,245,.1);padding:3px 9px;border-radius:8px}
+.ilog-obs{font-size:11.5px;color:var(--txt3);margin-top:6px;font-style:italic;line-height:1.5}
+/* WEIGHT */
+.wlog-i{display:flex;align-items:center;padding:10px 12px;background:var(--bg3);border-radius:var(--rs);margin-bottom:6px;gap:10px;border:1px solid var(--bdr)}
+.wlog-date{font-size:12px;color:var(--txt3);flex:1;font-weight:600}
+.wlog-val{font-size:19px;font-weight:800;color:var(--txt);font-family:var(--fn2)}
+.wdiff{font-size:11px;font-weight:800;padding:2px 9px;border-radius:10px;min-width:50px;text-align:center}
+.wd-dn{background:var(--grn-lt);color:var(--grn)}
+.wd-up{background:var(--red-lt);color:var(--red)}
+.wd-eq{background:var(--bg3);color:var(--txt3)}
+/* CHART */
+.chart-wrap{width:100%;height:128px;background:var(--bg3);border-radius:var(--rs);margin-bottom:12px;position:relative;overflow:hidden;padding:10px;border:1px solid var(--bdr)}
+canvas{width:100%;height:100%;display:block}
+/* GOAL CARDS */
+.tgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.tg{background:var(--bg3);border-radius:var(--rs);padding:11px 8px;text-align:center;border:1px solid var(--bdr)}
+.tg-lbl{font-size:9.5px;color:var(--txt3);font-weight:800;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.tg-val{font-size:19px;font-weight:800;color:var(--txt);font-family:var(--fn2)}
+.tg-unit{font-size:10px;color:var(--txt3);margin-top:1px;font-weight:700}
+.prog-wrap{margin-top:11px}
+.prog-lbl{font-size:12px;color:var(--txt2);margin-bottom:5px;display:flex;justify-content:space-between;font-weight:600}
+.prog-bar{height:8px;background:var(--bdr);border-radius:4px;overflow:hidden}
+.prog-f{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--acc),var(--grn));transition:width .4s}
+/* MEASURES */
+.meas-scr{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.meas-tbl{width:100%;font-size:12px;border-collapse:collapse;white-space:nowrap}
+.meas-tbl th{font-size:9px;font-weight:800;color:var(--txt3);text-transform:uppercase;letter-spacing:.4px;padding:6px 7px;border-bottom:1.5px solid var(--bdr);text-align:center}
+.meas-tbl td{padding:7px;text-align:center;border-bottom:1px solid var(--bdr);color:var(--txt2);font-weight:600}
+.meas-tbl tr:last-child td{border-bottom:none}
+.mv{font-weight:800;color:var(--txt)}
+.meas-sum{background:var(--acc-lt);border:1px solid var(--bdr);border-radius:var(--rs);padding:13px;margin-bottom:12px}
+.meas-sum-ttl{font-size:11px;font-weight:800;color:var(--acc);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px}
+.meas-sum-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--bdr)}
+.meas-sum-row:last-child{border-bottom:none}
+.meas-sum-lbl{font-size:13px;color:var(--txt2);font-weight:600}
+.meas-sum-val{font-size:13px;font-weight:800}
+.m-dn{color:var(--grn)}.m-up{color:var(--red)}.m-eq{color:var(--txt3)}
+/* REPORTS */
+.rstat{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bdr)}
+.rstat:last-child{border-bottom:none}
+.rstat-l{font-size:13px;color:var(--txt2);font-weight:600}
+.rstat-v{font-size:14px;font-weight:800;color:var(--txt)}
+.badge{font-size:10px;font-weight:800;padding:2px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.3px}
+.bg{background:var(--grn-lt);color:var(--grn)}
+.br{background:var(--red-lt);color:var(--red)}
+.by{background:var(--yel-lt);color:var(--yel)}
+.ba{background:var(--acc-lt);color:var(--acc)}
+.bcons{background:var(--mint);color:var(--mint2)}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:700;background:var(--bg2);border:1.5px solid var(--bdr);color:var(--txt2);cursor:pointer;font-family:var(--fn);transition:all .15s}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.sec-h{font-family:var(--fn2);font-size:21px;color:var(--txt);margin-bottom:3px;font-weight:600}
+.sec-s{font-size:12px;color:var(--txt3);margin-bottom:14px;font-weight:600}
+.divlbl{font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:1px;font-weight:800;margin:14px 0 8px;display:flex;align-items:center;gap:8px}
+.divlbl::after{content:'';flex:1;height:1px;background:var(--bdr)}
+.empty{text-align:center;padding:28px 14px;color:var(--txt3);font-size:13px;font-weight:600}
+.empty .ei{font-size:34px;margin-bottom:7px}
+.rrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bdr)}
+.rrow:last-child{border-bottom:none}
+.rrow-ico{font-size:16px;width:22px;text-align:center}
+.rrow-lbl{flex:1;font-size:13px;font-weight:600}
+/* WEEKLY REPORT */
+.wk-hero{background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:var(--r);padding:18px 16px;margin-bottom:11px;color:#fff;box-shadow:0 4px 16px rgba(91,127,240,.35)}
+.wk-hero-label{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1px;opacity:.75;margin-bottom:4px}
+.wk-hero-range{font-family:var(--fn2);font-size:20px;font-weight:600;margin-bottom:2px}
+.wk-hero-sub{font-size:11.5px;opacity:.75;font-weight:600}
+.wk-score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:11px}
+.wk-score-card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--rs);padding:10px 6px;text-align:center;box-shadow:var(--sh)}
+.wk-score-ico{font-size:20px;margin-bottom:4px}
+.wk-score-val{font-size:17px;font-weight:900;color:var(--txt);font-family:var(--fn2)}
+.wk-score-lbl{font-size:9px;color:var(--txt3);font-weight:800;text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+.wk-verdict{border-radius:var(--rs);padding:13px 15px;margin-bottom:11px;font-size:13.5px;font-weight:700;line-height:1.6}
+.wk-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.wk-nav-btn{background:var(--acc-lt);border:none;color:var(--acc);font-size:18px;cursor:pointer;padding:5px 12px;border-radius:var(--rs);font-weight:900;font-family:var(--fn);transition:all .15s}
+.wk-nav-btn:active{background:var(--acc);color:#fff}
+.wk-nav-label{font-family:var(--fn2);font-size:14px;color:var(--txt);font-weight:600;text-align:center;flex:1}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-l">
+    <div class="hdr-t">Saúde <span>2026</span></div>
+    <div class="hdr-s" id="hdrS">carregando…</div>
+  </div>
+  <div class="hdr-badge" id="hdrBadge">—</div>
+</div>
+<div class="toast" id="toast">✓ Salvo</div>
+
+<!-- ===== DIÁRIO ===== -->
+<div id="s-daily" class="sec on scr">
+  <div class="dnav">
+    <button class="darr" onclick="chDay(-1)">‹</button>
+    <div class="dinfo">
+      <div class="dbig" id="dNum">—</div>
+      <div class="dsub" id="dSub">—</div>
+    </div>
+    <button class="darr" onclick="chDay(1)">›</button>
+  </div>
+
+  <!-- DIETA STATUS -->
+  <div class="card">
+    <div class="ct"><em>🍽️</em> Alimentação do Dia<div class="ct-ln"></div></div>
+    <div class="diet-opts">
+      <div class="dopt" id="dopt-ok" onclick="setDiet('ok')">
+        <div class="dopt-ico">✅</div>
+        <div class="dopt-txt">
+          <div class="dopt-ttl">Dentro da dieta</div>
+          <div class="dopt-sub">Segui o plano — macros contabilizados</div>
+        </div>
+      </div>
+      <div class="dopt" id="dopt-ctrl" onclick="setDiet('ctrl')">
+        <div class="dopt-ico">⚠️</div>
+        <div class="dopt-txt">
+          <div class="dopt-ttl">Furo controlado</div>
+          <div class="dopt-sub">Comi fora mas registrei calorias/macros</div>
+        </div>
+      </div>
+      <div class="dopt" id="dopt-total" onclick="setDiet('total')">
+        <div class="dopt-ico">🚨</div>
+        <div class="dopt-txt">
+          <div class="dopt-ttl">Furo total</div>
+          <div class="dopt-sub">Sem controle — não entra nas médias</div>
+        </div>
+      </div>
+      <div class="dopt" id="dopt-cons" onclick="setDiet('cons')">
+        <div class="dopt-ico">🟢</div>
+        <div class="dopt-txt">
+          <div class="dopt-ttl">Dia consciente sem contagem</div>
+          <div class="dopt-sub">Comi bem, sem exageros, sem pesar</div>
+        </div>
+      </div>
+    </div>
+    <div id="dietAlert" style="margin-top:9px"></div>
+  </div>
+
+  <!-- SUPLEMENTOS -->
+  <div class="card">
+    <div class="ct"><em>💊</em> Suplementos<div class="ct-ln"></div></div>
+    <div id="suppList"></div>
+  </div>
+
+  <!-- ÁGUA -->
+  <div class="card">
+    <div class="ct"><em>💧</em> Água<div class="ct-ln"></div></div>
+    <div class="wgrid3" id="wgrid"></div>
+    <div class="wtot">Total: <span id="wtot">0 ml</span> de 3.000 ml</div>
+  </div>
+
+  <!-- ACADEMIA -->
+  <div class="card">
+    <div class="ct"><em>🏋️</em> Academia<div class="ct-ln"></div></div>
+    <div class="gym-row">
+      <button class="gbtn" id="gyes" onclick="setGym(true)">✅ Fui treinar!</button>
+      <button class="gbtn" id="gno" onclick="setGym(false)">❌ Não fui</button>
+    </div>
+    <div class="gym-wi" id="gymWI"></div>
+  </div>
+
+  <!-- MACROS -->
+  <div class="card">
+    <div class="ct"><em>🔢</em> Macros do Dia<div class="ct-ln"></div></div>
+    <div id="macroMsg"></div>
+    <div class="mgrid" id="macroGrid">
+      <div class="mitem mfull" id="mi-c">
+        <div class="mlbl">Calorias <span class="mtgt">meta: 1.800 kcal</span></div>
+        <input class="minput" type="number" id="mc" placeholder="0" oninput="saveMacro()">
+        <div class="mbar"><div class="mbarf" id="bc" style="background:var(--yel);width:0%"></div></div>
+        <div class="mstatus" id="sc"></div>
+      </div>
+      <div class="mitem" id="mi-p">
+        <div class="mlbl">Proteína (g)<br><span class="mtgt">130g</span></div>
+        <input class="minput" type="number" id="mp" placeholder="0" oninput="saveMacro()">
+        <div class="mbar"><div class="mbarf" id="bp" style="background:var(--grn);width:0%"></div></div>
+        <div class="mstatus" id="sp"></div>
+      </div>
+      <div class="mitem" id="mi-f">
+        <div class="mlbl">Gordura (g)<br><span class="mtgt">70g</span></div>
+        <input class="minput" type="number" id="mf" placeholder="0" oninput="saveMacro()">
+        <div class="mbar"><div class="mbarf" id="bf" style="background:var(--org);width:0%"></div></div>
+        <div class="mstatus" id="sf"></div>
+      </div>
+      <div class="mitem" id="mi-ch">
+        <div class="mlbl">Carbo (g)<br><span class="mtgt">165g</span></div>
+        <input class="minput" type="number" id="mch" placeholder="0" oninput="saveMacro()">
+        <div class="mbar"><div class="mbarf" id="bch" style="background:var(--acc);width:0%"></div></div>
+        <div class="mstatus" id="sch"></div>
+      </div>
+      <div class="mitem mfull" id="mi-fb">
+        <div class="mlbl">Fibras (g) <span class="mtgt">22g</span></div>
+        <input class="minput" type="number" id="mfb" placeholder="0" oninput="saveMacro()">
+        <div class="mbar"><div class="mbarf" id="bfb" style="background:var(--acc2);width:0%"></div></div>
+        <div class="mstatus" id="sfb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUMO -->
+  <div class="card">
+    <div class="ct"><em>✨</em> Resumo do Dia<div class="ct-ln"></div></div>
+    <div id="daySummary"></div>
+  </div>
+
+  <!-- NOTA -->
+  <div class="card">
+    <div class="ct"><em>📝</em> Anotação<div class="ct-ln"></div></div>
+    <textarea class="ftxt" id="dnote" placeholder="Como foi o dia? Energia, humor, sensações…" oninput="saveNote()"></textarea>
+  </div>
+</div>
+
+<!-- ===== MÊS ===== -->
+<div id="s-month" class="sec scr">
+  <div class="mtabs" id="mTabs"></div>
+  <div class="card" style="padding:11px"><div class="cgrid" id="calGrid"></div></div>
+  <div class="card">
+    <div class="ct"><em>📊</em> Resumo do Mês<div class="ct-ln"></div></div>
+    <div id="mStats"></div>
+  </div>
+</div>
+
+<!-- ===== MOUNJARO ===== -->
+<div id="s-mounjaro" class="sec scr">
+  <div class="sec-h">Mounjaro</div>
+  <div class="sec-s">Tirzepatida · registro de aplicações</div>
+  <div class="card">
+    <div class="ct"><em>💉</em> Nova Aplicação<div class="ct-ln"></div></div>
+    <div class="frow"><div class="flbl">Data</div><input class="finput" type="date" id="idate"></div>
+    <div class="frow"><div class="flbl">Local de Aplicação</div>
+      <select class="fsel" id="iside">
+        <option value="">Selecione…</option>
+        <option>Abdômen Direito</option><option>Abdômen Esquerdo</option>
+        <option>Coxa Direita</option><option>Coxa Esquerda</option>
+        <option>Braço Direito</option><option>Braço Esquerdo</option>
+      </select>
+    </div>
+    <div class="fg2" style="margin-bottom:10px">
+      <div><div class="flbl">Unidades (UI)</div><input class="finput" type="text" id="idoseUI" placeholder="ex: 40" inputmode="decimal"></div>
+      <div><div class="flbl">Dose (mg)</div><input class="finput" type="text" id="idoseMG" placeholder="ex: 4.2" inputmode="decimal"></div>
+    </div>
+    <div class="frow"><div class="flbl">Observações</div>
+      <textarea class="ftxt" id="iobs" placeholder="Efeitos, apetite, reações no local…"></textarea>
+    </div>
+    <button class="btn btn-a" onclick="saveInj()">💾 Salvar Aplicação</button>
+  </div>
+  <div class="divlbl">Histórico de Aplicações</div>
+  <div id="injLog"></div>
+  <div class="card" style="margin-top:8px">
+    <div class="ct"><em>📈</em> Resumo Geral<div class="ct-ln"></div></div>
+    <div id="injSum"></div>
+  </div>
+</div>
+
+<!-- ===== PESO ===== -->
+<div id="s-weight" class="sec scr">
+  <div class="sec-h">Peso</div>
+  <div class="sec-s">Acompanhe sua evolução</div>
+  <div class="card">
+    <div class="ct"><em>⚖️</em> Registrar Peso<div class="ct-ln"></div></div>
+    <div class="fg2" style="margin-bottom:10px">
+      <div><div class="flbl">Data</div><input class="finput" type="date" id="wdate"></div>
+      <div><div class="flbl">Peso (kg)</div><input class="finput" type="number" id="wval" step="0.1" placeholder="99.5"></div>
+    </div>
+    <button class="btn btn-g" onclick="saveW()">💾 Registrar</button>
+  </div>
+  <div class="card">
+    <div class="ct"><em>📊</em> Evolução Visual<div class="ct-ln"></div></div>
+    <div class="chart-wrap"><canvas id="wChart"></canvas></div>
+    <div class="tgrid" id="wGoals"></div>
+    <div class="prog-wrap">
+      <div class="prog-lbl"><span>Progresso para 83 kg</span><span id="wPct" style="color:var(--acc);font-weight:800">—</span></div>
+      <div class="prog-bar"><div class="prog-f" id="wProgBar" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div class="divlbl">Histórico</div>
+  <div id="wLog"></div>
+</div>
+
+<!-- ===== MEDIDAS ===== -->
+<div id="s-measures" class="sec scr">
+  <div class="sec-h">Medidas Corporais</div>
+  <div class="sec-s">Registre e acompanhe sua evolução</div>
+  <div class="card">
+    <div class="ct"><em>📏</em> Novo Registro<div class="ct-ln"></div></div>
+    <div class="frow"><div class="flbl">Data</div><input class="finput" type="date" id="mdate"></div>
+    <div class="fg2">
+      <div class="frow"><div class="flbl">Busto (cm)</div><input class="finput" type="number" id="mb" step="0.1" placeholder="0"></div>
+      <div class="frow"><div class="flbl">Cintura (cm)</div><input class="finput" type="number" id="mw" step="0.1" placeholder="0"></div>
+      <div class="frow"><div class="flbl">Abdômen 1</div><input class="finput" type="number" id="ma1" step="0.1" placeholder="0"></div>
+      <div class="frow"><div class="flbl">Abdômen 2</div><input class="finput" type="number" id="ma2" step="0.1" placeholder="0"></div>
+      <div class="frow"><div class="flbl">Quadril (cm)</div><input class="finput" type="number" id="mhip" step="0.1" placeholder="0"></div>
+      <div class="frow"><div class="flbl">Coxa Esq.</div><input class="finput" type="number" id="mtle" step="0.1" placeholder="0"></div>
+      <div class="frow"><div class="flbl">Coxa Dir.</div><input class="finput" type="number" id="mtri" step="0.1" placeholder="0"></div>
+      <div class="frow"><div class="flbl">Braço (cm)</div><input class="finput" type="number" id="marm" step="0.1" placeholder="0"></div>
+    </div>
+    <button class="btn btn-a" onclick="saveMeas()">💾 Salvar Medidas</button>
+  </div>
+  <div id="measSum"></div>
+  <div class="card">
+    <div class="ct"><em>📋</em> Histórico Completo<div class="ct-ln"></div></div>
+    <div class="meas-scr"><div id="measTbl"></div></div>
+  </div>
+</div>
+
+<!-- ===== RELATÓRIOS ===== -->
+<div id="s-reports" class="sec scr">
+  <div class="sec-h">Relatórios</div>
+  <div class="chip-row" id="repChips"></div>
+  <div id="wkNav" style="display:none">
+    <div class="wk-nav">
+      <button class="wk-nav-btn" onclick="chWeek(-1)">‹</button>
+      <div class="wk-nav-label" id="wkNavLabel">—</div>
+      <button class="wk-nav-btn" onclick="chWeek(1)">›</button>
+    </div>
+  </div>
+  <div id="repContent"></div>
+</div>
+
+<nav class="bnav">
+  <button class="nb on" onclick="nav('daily',this)"><span class="ni">📅</span>Diário</button>
+  <button class="nb" onclick="nav('month',this)"><span class="ni">🗓️</span>Mês</button>
+  <button class="nb" onclick="nav('mounjaro',this)"><span class="ni">💉</span>Mounjaro</button>
+  <button class="nb" onclick="nav('weight',this)"><span class="ni">⚖️</span>Peso</button>
+  <button class="nb" onclick="nav('measures',this)"><span class="ni">📏</span>Medidas</button>
+  <button class="nb" onclick="nav('reports',this)"><span class="ni">📊</span>Relat.</button>
+</nav>
+
+<script>
+// ===== CONSTANTS =====
+const MONTHS=[
+  {n:'Junho',s:'Jun',m:6,d:30},{n:'Julho',s:'Jul',m:7,d:31},
+  {n:'Agosto',s:'Ago',m:8,d:31},{n:'Setembro',s:'Set',m:9,d:30},
+  {n:'Outubro',s:'Out',m:10,d:31},{n:'Novembro',s:'Nov',m:11,d:30},
+  {n:'Dezembro',s:'Dez',m:12,d:31}
+];
+const WKDAYS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const WKFULL=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const MOPT=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+
+const SUPPS=[
+  {id:'mag_mal',lbl:'Magnésio Malato 200mg',grp:'🌅 Manhã'},
+  {id:'omega3',lbl:'Ômega 3 (2g EPA+DHA)',grp:'☀️ Após o Almoço'},
+  {id:'complexo',lbl:'Supl. Cabelo / Pele / Unhas',grp:'☀️ Após o Almoço'},
+  {id:'calcio',lbl:'Cálcio + K2 + D3',grp:'🌙 Após o Jantar'},
+  {id:'mag_tre',lbl:'Magnésio Treonato 60mg',grp:'😴 Antes de Dormir'},
+  {id:'mag_gli',lbl:'Magnésio Glicinato 200mg',grp:'😴 Antes de Dormir'},
+  {id:'colageno',lbl:'Tri Colágeno Verisol',grp:'😴 Antes de Dormir'},
+  {id:'creatina',lbl:'Creatina',grp:'😴 Antes de Dormir'},
+];
+
+// Updated macros v4.2
+const MAC_TGT={c:1800,p:130,f:70,ch:165,fb:22};
+const MAC_IDS=['c','p','f','ch','fb'];
+const IK={c:'mc',p:'mp',f:'mf',ch:'mch',fb:'mfb'};
+const BK={c:'bc',p:'bp',f:'bf',ch:'bch',fb:'bfb'};
+const SK={c:'sc',p:'sp',f:'sf',ch:'sch',fb:'sfb'};
+const MI={c:'mi-c',p:'mi-p',f:'mi-f',ch:'mi-ch',fb:'mi-fb'};
+const BC={c:'var(--yel)',p:'var(--grn)',f:'var(--org)',ch:'var(--acc)',fb:'var(--acc2)'};
+
+const MEAS_F=[
+  {id:'mb',lbl:'Busto'},{id:'mw',lbl:'Cintura'},
+  {id:'ma1',lbl:'Abd.1'},{id:'ma2',lbl:'Abd.2'},
+  {id:'mhip',lbl:'Quadril'},{id:'mtle',lbl:'CoxaE'},
+  {id:'mtri',lbl:'CoxaD'},{id:'marm',lbl:'Braço'},
+];
+
+const GYM_GOAL=4;
+const WATER_PARTS=3;
+const minD=new Date(2026,5,1), maxD=new Date(2026,11,31);
+
+// Diet modes that DISABLE macros
+const DIET_DISABLES_MACROS=['total','cons'];
+// Diet modes that COUNT as furo
+const DIET_IS_FURO=['ctrl','total'];
+// Diet modes that count as positive
+const DIET_IS_POSITIVE=['ok','cons'];
+
+// ===== STATE =====
+let curDate=new Date();
+if(curDate<minD)curDate=new Date(minD);
+if(curDate>maxD)curDate=new Date(maxD);
+let curMoIdx=0, repMode='week', repMonthIdx=0, wkOffset=0;
+
+// ===== STORAGE =====
+const LS=localStorage;
+function gd(k){try{return JSON.parse(LS.getItem(k))||{}}catch{return{}}}
+function sd(k,v){LS.setItem(k,JSON.stringify(v));showToast()}
+function ga(k){try{return JSON.parse(LS.getItem(k))||[]}catch{return[]}}
+function sa(k,v){LS.setItem(k,JSON.stringify(v));showToast()}
+function dkey(){return dk(curDate.getFullYear(),curDate.getMonth()+1,curDate.getDate())}
+function dk(y,m,d){return`d_${y}_${m}_${d}`}
+let _tt;
+function showToast(){const t=document.getElementById('toast');t.classList.add('on');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('on'),1400)}
+
+// ===== NAV =====
+function nav(name,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('s-'+name).classList.add('on');
+  btn.classList.add('on');
+  if(name==='month')renderMonth();
+  if(name==='weight')renderWeight();
+  if(name==='mounjaro')renderInjLog();
+  if(name==='reports')renderReports();
+  if(name==='measures')renderMeas();
+}
+
+// ===== DATE UTILS =====
+function fmtYMD(dt){return`${dt.getFullYear()}-${p2(dt.getMonth()+1)}-${p2(dt.getDate())}`}
+function p2(n){return String(n).padStart(2,'0')}
+function todayStr(){return fmtYMD(new Date())}
+function dateFromYMD(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function weekMonday(date){
+  const d=new Date(date);const dow=d.getDay()===0?6:d.getDay()-1;
+  d.setDate(d.getDate()-dow);d.setHours(0,0,0,0);return d;
+}
+function getWkStart(){const b=weekMonday(new Date());b.setDate(b.getDate()+wkOffset*7);return b}
+function fmtDateRange(s,e){
+  const ms=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  return`${s.getDate()} ${ms[s.getMonth()]} – ${e.getDate()} ${ms[e.getMonth()]}`;
+}
+function fmtDate(ds){
+  if(!ds)return'—';const[y,m,d]=ds.split('-');
+  return`${d} ${['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][parseInt(m)-1]} ${y}`;
+}
+function fmtDateShort(ds){if(!ds)return'—';const[y,m,d]=ds.split('-');return`${d}/${m}`}
+
+// ===== DAILY =====
+function syncMoIdx(){const m=curDate.getMonth()+1;for(let i=0;i<MONTHS.length;i++)if(MONTHS[i].m===m){curMoIdx=i;return}}
+function chDay(d){const nd=new Date(curDate);nd.setDate(nd.getDate()+d);if(nd>=minD&&nd<=maxD){curDate=nd;renderDaily()}}
+
+function renderDaily(){
+  syncMoIdx();
+  const da=curDate;
+  document.getElementById('dNum').textContent=da.getDate();
+  document.getElementById('dSub').textContent=WKFULL[da.getDay()]+' · '+MOPT[da.getMonth()]+' 2026';
+  const isToday=fmtYMD(da)===todayStr();
+  document.getElementById('hdrS').textContent=da.getDate()+' de '+MONTHS.find(m=>m.m===da.getMonth()+1)?.n+' de 2026';
+  document.getElementById('hdrBadge').textContent=isToday?'Hoje':da.getDate()+'/'+(da.getMonth()+1);
+
+  const data=gd(dkey());
+  const dv=data.diet||'';
+
+  // Diet options
+  const dcls={ok:'dok',ctrl:'dctrl',total:'dtot',cons:'dcons'};
+  ['ok','ctrl','total','cons'].forEach(v=>{
+    const el=document.getElementById('dopt-'+v);
+    el.classList.remove('dok','dctrl','dtot','dcons');
+    if(v===dv&&dcls[v])el.classList.add(dcls[v]);
+  });
+
+  // Macro disable state
+  const macDisabled=DIET_DISABLES_MACROS.includes(dv);
+  const msgEl=document.getElementById('macroMsg');
+  if(dv==='total'){
+    msgEl.innerHTML=`<div class="macro-msg macro-msg-red">🚨 Furo total registrado — macros não entram nas médias.<br><small style="font-weight:600;opacity:.8">Você ainda pode preencher para acompanhamento pessoal.</small></div>`;
+  } else if(dv==='cons'){
+    msgEl.innerHTML=`<div class="macro-msg macro-msg-grn">🟢 Dia consciente — este dia não será considerado nos cálculos nutricionais.</div>`;
+  } else {
+    msgEl.innerHTML='';
+  }
+  MAC_IDS.forEach(k=>{
+    const el=document.getElementById(MI[k]);
+    if(el)el.classList.toggle('disabled',dv==='cons');
+  });
+
+  renderDietAlert();
+
+  // Supps
+  const sl=document.getElementById('suppList');sl.innerHTML='';
+  let lastG='';
+  SUPPS.forEach(s=>{
+    if(s.grp!==lastG){const g=document.createElement('div');g.className='grp-lbl';g.textContent=s.grp;sl.appendChild(g);lastG=s.grp}
+    const ck=data.supps&&data.supps[s.id];
+    const el=document.createElement('div');el.className='ci'+(ck?' ck':'');
+    el.innerHTML=`<div class="cb">${ck?'✓':''}</div><div class="cl">${s.lbl}</div>`;
+    el.onclick=()=>togSupp(s.id);sl.appendChild(el);
+  });
+
+  // Water
+  const wg=document.getElementById('wgrid');wg.innerHTML='';let wL=0;
+  for(let i=0;i<WATER_PARTS;i++){
+    const done=data.water&&data.water[i];if(done)wL++;
+    const b=document.createElement('div');b.className='wb'+(done?' wk':'');
+    b.innerHTML=`<div class="wd">${done?'💧':'🫗'}</div><div class="wl">${i+1}ª · 1 L</div>`;
+    b.onclick=()=>togWater(i);wg.appendChild(b);
+  }
+  document.getElementById('wtot').textContent=(wL*1000)+' ml';
+
+  // Gym
+  const gv=data.gym;
+  document.getElementById('gyes').className='gbtn'+(gv===true?' gok':'');
+  document.getElementById('gno').className='gbtn'+(gv===false?' gno':'');
+  renderGymWeek();
+
+  // Macros
+  MAC_IDS.forEach(k=>{
+    const inp=document.getElementById(IK[k]);
+    inp.value=data.macros&&data.macros[k]?data.macros[k]:'';
+    updateMUI(k,inp.value);
+  });
+
+  document.getElementById('dnote').value=data.note||'';
+  renderDaySummary(data);
+}
+
+function updateMUI(k,val){
+  const tgt=MAC_TGT[k],v=parseFloat(val)||0;
+  const pct=Math.min(100,Math.round((v/tgt)*100));
+  const bar=document.getElementById(BK[k]);const sta=document.getElementById(SK[k]);
+  if(bar){bar.style.width=pct+'%';bar.style.background=BC[k]}
+  if(sta){
+    if(!v){sta.textContent='';return}
+    if(v>=tgt*.9&&v<=tgt*1.1){sta.className='mstatus ms-ok';sta.textContent='🟢 Dentro da meta'}
+    else if(v>tgt*1.1){sta.className='mstatus ms-hi';sta.textContent='🔴 Acima da meta (+'+(v-tgt).toFixed(0)+')'}
+    else{sta.className='mstatus ms-lo';sta.textContent='⚠️ Abaixo da meta (-'+(tgt-v).toFixed(0)+')'}
+  }
+}
+
+function togSupp(id){const d=gd(dkey());if(!d.supps)d.supps={};d.supps[id]=!d.supps[id];sd(dkey(),d);renderDaily()}
+function togWater(i){const d=gd(dkey());if(!d.water)d.water={};d.water[i]=!d.water[i];sd(dkey(),d);renderDaily()}
+function setGym(v){const d=gd(dkey());d.gym=d.gym===v?null:v;sd(dkey(),d);renderDaily()}
+function setDiet(v){const d=gd(dkey());d.diet=d.diet===v?'':v;sd(dkey(),d);renderDaily()}
+
+function saveMacro(){
+  const d=gd(dkey());if(!d.macros)d.macros={};
+  MAC_IDS.forEach(k=>{const v=document.getElementById(IK[k]).value;d.macros[k]=v?parseFloat(v):0;updateMUI(k,d.macros[k])});
+  sd(dkey(),d);renderDaySummary(d);
+}
+function saveNote(){const d=gd(dkey());d.note=document.getElementById('dnote').value;sd(dkey(),d)}
+
+// Returns furos for current week (cons NOT counted as furo)
+function weekFuros(date){
+  const ws=weekMonday(date);let ctrl=0,total=0;
+  for(let i=0;i<7;i++){
+    const dd=new Date(ws);dd.setDate(ws.getDate()+i);
+    if(dd<minD||dd>maxD)continue;
+    const data=gd(dk(dd.getFullYear(),dd.getMonth()+1,dd.getDate()));
+    if(data.diet==='ctrl')ctrl++;else if(data.diet==='total')total++;
+  }
+  return{ctrl,total,total_furos:ctrl+total};
+}
+
+function renderDietAlert(){
+  const{total_furos}=weekFuros(curDate);const el=document.getElementById('dietAlert');
+  if(total_furos===0){el.innerHTML='';return}
+  if(total_furos<=1)el.innerHTML=`<div class="abox ab-ok">✅ Semana: ${total_furos} furo — dentro da meta!</div>`;
+  else if(total_furos===2)el.innerHTML=`<div class="abox ab-warn">⚠️ Semana: ${total_furos} furos — atenção!</div>`;
+  else el.innerHTML=`<div class="abox ab-crit">🚨 Semana: ${total_furos} furos — meta ultrapassada!</div>`;
+}
+
+function weekGymCount(date){
+  const ws=weekMonday(date);let cnt=0;
+  for(let i=0;i<7;i++){
+    const dd=new Date(ws);dd.setDate(ws.getDate()+i);
+    if(dd<minD||dd>maxD)continue;
+    if(gd(dk(dd.getFullYear(),dd.getMonth()+1,dd.getDate())).gym===true)cnt++;
+  }
+  return cnt;
+}
+function renderGymWeek(){
+  const cnt=weekGymCount(curDate);const el=document.getElementById('gymWI');
+  if(cnt>=GYM_GOAL){el.style.background='var(--grn-lt)';el.style.color='var(--grn)';el.textContent=`✅ Semana: ${cnt}x treinos — meta atingida!`}
+  else if(cnt>0){el.style.background='var(--yel-lt)';el.style.color='var(--yel)';el.textContent=`⚠️ Semana: ${cnt}/${GYM_GOAL} treinos — faltam ${GYM_GOAL-cnt}x`}
+  else{el.style.background='var(--bg3)';el.style.color='var(--txt3)';el.textContent='Nenhum treino registrado esta semana'}
+}
+
+function renderDaySummary(data){
+  const sc=data.supps?Object.values(data.supps).filter(Boolean).length:0;
+  const wc=data.water?Object.values(data.water).filter(Boolean).length:0;
+  const diet=data.diet||'';const gym=data.gym;
+  const cal=data.macros?.c||0;const prot=data.macros?.p||0;
+  const dmap={ok:'✅ Dentro da dieta',ctrl:'⚠️ Furo controlado',total:'🚨 Furo total',cons:'🟢 Dia consciente','':'— Não informado'};
+  const items=[
+    {ico:'🍽️',lbl:dmap[diet]||'— Não informado'},
+    {ico:'💊',lbl:`Suplementos ${sc}/${SUPPS.length}`},
+    {ico:'💧',lbl:`Água: ${wc*1000} ml`},
+    {ico:'🏋️',lbl:`Academia: ${gym===true?'Sim':gym===false?'Não':'—'}`},
+    {ico:'🔥',lbl:diet==='cons'?'Calorias: dia consciente':`Calorias: ${cal||'—'} kcal`},
+    {ico:'🥩',lbl:diet==='cons'?'Proteína: dia consciente':`Proteína: ${prot||'—'} g`},
+  ];
+  document.getElementById('daySummary').innerHTML=items.map(it=>`<div class="rrow"><div class="rrow-ico">${it.ico}</div><div class="rrow-lbl">${it.lbl}</div></div>`).join('');
+}
+
+// ===== MONTH VIEW =====
+function renderMonthTabs(){
+  document.getElementById('mTabs').innerHTML=MONTHS.map((m,i)=>`<button class="mtab${i===curMoIdx?' on':''}" onclick="selMo(${i})">${m.s}</button>`).join('');
+}
+function selMo(i){curMoIdx=i;renderMonthTabs();renderMonthCal();renderMonthStats()}
+function renderMonth(){syncMoIdx();renderMonthTabs();renderMonthCal();renderMonthStats()}
+
+function renderMonthCal(){
+  const mo=MONTHS[curMoIdx];const fd=new Date(2026,mo.m-1,1).getDay();const today=new Date();
+  let html=WKDAYS.map(d=>`<div class="chdr">${d}</div>`).join('');
+  for(let i=0;i<fd;i++)html+=`<div class="cday cempty"></div>`;
+  for(let d=1;d<=mo.d;d++){
+    const dd=new Date(2026,mo.m-1,d);
+    const isTod=dd.toDateString()===curDate.toDateString();
+    const isFut=dd>today;
+    const data=gd(dk(2026,mo.m,d));
+    const sc=data.supps?Object.values(data.supps).filter(Boolean).length:0;
+    const wc=data.water?Object.values(data.water).filter(Boolean).length:0;
+    const diet=data.diet||'';
+    const hd=sc>0||wc>0||data.gym!==undefined||diet!=='';
+    const perf=sc===SUPPS.length&&wc===WATER_PARTS&&data.gym===true&&diet==='ok';
+    let cls='cday';
+    if(isTod)cls+=' ctoday';
+    else if(isFut)cls+=' cfut';
+    else if(diet==='total')cls+=' cftot';
+    else if(diet==='ctrl')cls+=' cfuro';
+    else if(diet==='cons')cls+=' ccons';
+    else if(perf)cls+=' cperf';
+    else if(hd)cls+=' cdata';
+    let dots='';
+    if(hd&&!isFut){
+      const ds=(sc>0?`<span style="background:var(--acc)"></span>`:'')+
+        (wc>0?`<span style="background:var(--tel)"></span>`:'')+
+        (data.gym===true?`<span style="background:var(--grn)"></span>`:'');
+      dots=`<div class="cdots">${ds}</div>`;
+    }
+    html+=`<div class="${cls}" onclick="gotoDay(${d},${mo.m})"><div class="cn">${d}</div>${dots}</div>`;
+  }
+  document.getElementById('calGrid').innerHTML=html;
+}
+
+function gotoDay(d,m){
+  curDate=new Date(2026,m-1,d);
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('s-daily').classList.add('on');
+  document.querySelectorAll('.nb')[0].classList.add('on');
+  renderDaily();
+}
+
+function renderMonthStats(){
+  const mo=MONTHS[curMoIdx];
+  let gym=0,supp=0,water=0,cal=0,prot=0,calDays=0,dOk=0,dCtrl=0,dTotal=0,dCons=0;
+  for(let d=1;d<=mo.d;d++){
+    const data=gd(dk(2026,mo.m,d));
+    if(data.gym===true)gym++;
+    if(data.supps)supp+=Object.values(data.supps).filter(Boolean).length;
+    if(data.water)water+=Object.values(data.water).filter(Boolean).length;
+    const diet=data.diet||'';
+    if(diet==='ok')dOk++;else if(diet==='ctrl')dCtrl++;else if(diet==='total')dTotal++;else if(diet==='cons')dCons++;
+    // Only ok+ctrl count toward macro averages
+    if((diet==='ok'||diet==='ctrl')&&data.macros?.c){cal+=data.macros.c;calDays++}
+    if((diet==='ok'||diet==='ctrl')&&data.macros?.p)prot+=data.macros.p;
+  }
+  const sp=Math.round((supp/(SUPPS.length*mo.d))*100);
+  const wa=Math.round((water*1000)/mo.d);
+  const ac=calDays>0?Math.round(cal/calDays):0;
+  const ap=calDays>0?Math.round(prot/calDays):0;
+  document.getElementById('mStats').innerHTML=`
+    <div class="rstat"><span class="rstat-l">✅ Dias dentro da dieta</span><span class="rstat-v" style="color:var(--grn)">${dOk}</span></div>
+    <div class="rstat"><span class="rstat-l">🟢 Dias conscientes</span><span class="rstat-v" style="color:var(--mint2)">${dCons}</span></div>
+    <div class="rstat"><span class="rstat-l">⚠️ Furos controlados</span><span class="rstat-v" style="color:var(--yel)">${dCtrl}</span></div>
+    <div class="rstat"><span class="rstat-l">🚨 Furos totais</span><span class="rstat-v" style="color:var(--red)">${dTotal}</span></div>
+    <div class="rstat"><span class="rstat-l">🏋️ Academia</span><span class="rstat-v">${gym}x</span></div>
+    <div class="rstat"><span class="rstat-l">💊 Suplementos</span><span class="rstat-v">${sp}%</span></div>
+    <div class="rstat"><span class="rstat-l">💧 Água média/dia</span><span class="rstat-v">${wa} ml</span></div>
+    <div class="rstat"><span class="rstat-l">🔥 Calorias médias*</span><span class="rstat-v">${ac} kcal</span></div>
+    <div class="rstat"><span class="rstat-l">🥩 Proteína média*</span><span class="rstat-v">${ap}g</span></div>
+    <div style="font-size:10.5px;color:var(--txt3);margin-top:8px;font-weight:600">*Só dias com contagem (ok + furo controlado). Excluídos: ${dTotal} furos totais + ${dCons} dias conscientes</div>`;
+}
+
+// ===== MOUNJARO =====
+function saveInj(){
+  const date=document.getElementById('idate').value;const side=document.getElementById('iside').value;
+  const doseUI=document.getElementById('idoseUI').value.trim();const doseMG=document.getElementById('idoseMG').value.trim();
+  const obs=document.getElementById('iobs').value;
+  if(!date||!side){alert('Preencha data e local!');return}
+  if(!doseUI&&!doseMG){alert('Informe pelo menos UI ou mg!');return}
+  const logs=ga('inj_logs');logs.unshift({date,side,doseUI,doseMG,obs,id:Date.now()});
+  sa('inj_logs',logs);
+  ['idate','iside','idoseUI','idoseMG','iobs'].forEach(id=>document.getElementById(id).value='');
+  renderInjLog();
+}
+function delInj(id){const logs=ga('inj_logs').filter(l=>l.id!==id);LS.setItem('inj_logs',JSON.stringify(logs));renderInjLog();showToast()}
+function renderInjLog(){
+  const logs=ga('inj_logs');const el=document.getElementById('injLog');
+  if(!logs.length){el.innerHTML=`<div class="empty"><div class="ei">💉</div>Nenhuma aplicação registrada</div>`;return}
+  el.innerHTML=logs.map(l=>{
+    const ds=[(l.doseUI?l.doseUI+' UI':''),(l.doseMG?l.doseMG+' mg':'')].filter(Boolean).join(' · ');
+    return`<div class="ilog">
+      <div class="ilog-hdr"><div class="ilog-date">📅 ${fmtDate(l.date)}</div><button class="btn-d" onclick="delInj(${l.id})">✕ remover</button></div>
+      <div class="ilog-row"><div class="ilog-side">📍 ${l.side}</div><div class="ilog-dose">${ds||'—'}</div></div>
+      ${l.obs?`<div class="ilog-obs">${l.obs}</div>`:''}
+    </div>`;
+  }).join('');
+  const lastSide=logs[0]?.side||'—';
+  const nextSide=lastSide.includes('Direito')?lastSide.replace('Direito','Esquerdo'):lastSide.replace('Esquerdo','Direito');
+  document.getElementById('injSum').innerHTML=`
+    <div class="rstat"><span class="rstat-l">Total de aplicações</span><span class="rstat-v">${logs.length}x</span></div>
+    <div class="rstat"><span class="rstat-l">Último local</span><span class="rstat-v">${lastSide}</span></div>
+    <div class="rstat"><span class="rstat-l">💡 Próximo sugerido</span><span class="rstat-v" style="color:var(--acc)">${nextSide}</span></div>`;
+}
+
+// ===== WEIGHT =====
+function saveW(){
+  const date=document.getElementById('wdate').value;const val=parseFloat(document.getElementById('wval').value);
+  if(!date||isNaN(val)){alert('Preencha data e peso!');return}
+  const logs=ga('w_logs');const ei=logs.findIndex(l=>l.date===date);
+  if(ei>=0)logs[ei].val=val;else logs.push({date,val});
+  logs.sort((a,b)=>a.date.localeCompare(b.date));
+  sa('w_logs',logs);document.getElementById('wval').value='';renderWeight();
+}
+function delW(date){const logs=ga('w_logs').filter(l=>l.date!==date);LS.setItem('w_logs',JSON.stringify(logs));renderWeight();showToast()}
+function renderWeight(){
+  const logs=ga('w_logs');const wl=document.getElementById('wLog');
+  if(!logs.length){
+    wl.innerHTML=`<div class="empty"><div class="ei">⚖️</div>Nenhum peso registrado ainda</div>`;
+    document.getElementById('wGoals').innerHTML='';
+    document.getElementById('wPct').textContent='—';
+    document.getElementById('wProgBar').style.width='0%';
+    drawWChart([]);return;
+  }
+  const first=logs[0].val,curr=logs[logs.length-1].val,target=83;
+  const tl=first-target,done=first-curr;
+  const pct=tl>0?Math.min(100,Math.max(0,Math.round((done/tl)*100))):0;
+  document.getElementById('wPct').textContent=pct+'%';
+  document.getElementById('wProgBar').style.width=pct+'%';
+  document.getElementById('wGoals').innerHTML=`
+    <div class="tg"><div class="tg-lbl">Inicial</div><div class="tg-val">${first.toFixed(1)}</div><div class="tg-unit">kg</div></div>
+    <div class="tg"><div class="tg-lbl">Atual</div><div class="tg-val" style="color:var(--acc)">${curr.toFixed(1)}</div><div class="tg-unit">kg</div></div>
+    <div class="tg"><div class="tg-lbl">Meta</div><div class="tg-val" style="color:var(--grn)">83.0</div><div class="tg-unit">kg</div></div>`;
+  const rev=[...logs].reverse();
+  wl.innerHTML=rev.map((l,i)=>{
+    const prev=rev[i+1];let diff='';
+    if(prev){const d=l.val-prev.val;const cls=d<0?'wd-dn':d>0?'wd-up':'wd-eq';diff=`<div class="wdiff ${cls}">${d>0?'+':''}${d.toFixed(1)}kg</div>`}
+    return`<div class="wlog-i"><div class="wlog-date">📅 ${fmtDate(l.date)}</div><div class="wlog-val">${l.val.toFixed(1)}</div>${diff}<button class="btn-d" onclick="delW('${l.date}')" style="padding:4px 8px">✕</button></div>`;
+  }).join('');
+  drawWChart(logs);
+}
+function drawWChart(logs){
+  const canvas=document.getElementById('wChart');const ctx=canvas.getContext('2d');
+  const dpr=window.devicePixelRatio||1;const rect=canvas.parentElement.getBoundingClientRect();
+  canvas.width=(rect.width-20)*dpr;canvas.height=108*dpr;ctx.scale(dpr,dpr);
+  const W=canvas.width/dpr,H=canvas.height/dpr;ctx.clearRect(0,0,W,H);
+  if(logs.length<2){ctx.fillStyle='#9ba3be';ctx.font='12px Nunito';ctx.textAlign='center';ctx.fillText('Registre ao menos 2 pesos para ver o gráfico',W/2,H/2);return}
+  const vals=logs.map(l=>l.val);const minV=Math.min(...vals,83)-1,maxV=Math.max(...vals)+1;
+  const p={l:8,r:44,t:12,b:18};const gW=W-p.l-p.r,gH=H-p.t-p.b;
+  const X=i=>p.l+(i/(logs.length-1))*gW;const Y=v=>p.t+(1-(v-minV)/(maxV-minV))*gH;
+  ctx.beginPath();ctx.setLineDash([4,4]);ctx.strokeStyle='rgba(27,184,122,.5)';ctx.lineWidth=1.5;
+  ctx.moveTo(p.l,Y(83));ctx.lineTo(p.l+gW,Y(83));ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#1bb87a';ctx.font='bold 10px Nunito';ctx.textAlign='left';ctx.fillText('83 kg',p.l+gW+4,Y(83)+4);
+  const gr=ctx.createLinearGradient(0,p.t,0,p.t+gH);
+  gr.addColorStop(0,'rgba(91,127,240,.2)');gr.addColorStop(1,'rgba(91,127,240,0)');
+  ctx.beginPath();ctx.moveTo(X(0),Y(vals[0]));vals.forEach((v,i)=>{if(i>0)ctx.lineTo(X(i),Y(v))});
+  ctx.lineTo(X(vals.length-1),H-p.b);ctx.lineTo(X(0),H-p.b);ctx.closePath();ctx.fillStyle=gr;ctx.fill();
+  ctx.beginPath();ctx.strokeStyle='#5b7ff0';ctx.lineWidth=2.5;ctx.lineJoin='round';
+  vals.forEach((v,i)=>i===0?ctx.moveTo(X(i),Y(v)):ctx.lineTo(X(i),Y(v)));ctx.stroke();
+  vals.forEach((v,i)=>{ctx.beginPath();ctx.arc(X(i),Y(v),3.5,0,Math.PI*2);ctx.fillStyle='#5b7ff0';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke()});
+  ctx.fillStyle='#1a2040';ctx.font='bold 11px Nunito';ctx.textAlign='center';
+  ctx.fillText(vals[vals.length-1].toFixed(1)+' kg',X(vals.length-1),Y(vals[vals.length-1])-10);
+}
+
+// ===== MEASURES =====
+function saveMeas(){
+  const date=document.getElementById('mdate').value;if(!date){alert('Selecione a data!');return}
+  const entry={date};MEAS_F.forEach(f=>{entry[f.id]=parseFloat(document.getElementById(f.id).value)||0});
+  const logs=ga('meas_logs');const ei=logs.findIndex(l=>l.date===date);
+  if(ei>=0)logs[ei]=entry;else logs.push(entry);
+  logs.sort((a,b)=>a.date.localeCompare(b.date));
+  sa('meas_logs',logs);MEAS_F.forEach(f=>document.getElementById(f.id).value='');renderMeas();
+}
+function delMeas(date){const logs=ga('meas_logs').filter(l=>l.date!==date);LS.setItem('meas_logs',JSON.stringify(logs));renderMeas();showToast()}
+function renderMeas(){
+  const logs=ga('meas_logs');const el=document.getElementById('measTbl');const sumEl=document.getElementById('measSum');
+  if(!logs.length){el.innerHTML=`<div class="empty"><div class="ei">📏</div>Nenhuma medida registrada</div>`;sumEl.innerHTML='';return}
+  if(logs.length>=2){
+    const first=logs[0],last=logs[logs.length-1];
+    const rows=MEAS_F.map(f=>{
+      const fv=first[f.id]||0,lv=last[f.id]||0;if(!fv&&!lv)return'';
+      const diff=(lv-fv).toFixed(1);const sign=parseFloat(diff)>0?'+':'';
+      const cls=parseFloat(diff)<0?'m-dn':parseFloat(diff)>0?'m-up':'m-eq';
+      const arr=parseFloat(diff)<0?'↓':parseFloat(diff)>0?'↑':'→';
+      return`<div class="meas-sum-row"><span class="meas-sum-lbl">${f.lbl}</span><span class="meas-sum-val ${cls}">${arr} ${sign}${diff} cm (${fv}→${lv})</span></div>`;
+    }).filter(Boolean).join('');
+    sumEl.innerHTML=`<div class="meas-sum"><div class="meas-sum-ttl">📊 Evolução: ${fmtDate(first.date)} → ${fmtDate(last.date)}</div>${rows}</div>`;
+  } else sumEl.innerHTML='';
+  const rev=[...logs].reverse();
+  let html=`<table class="meas-tbl"><thead><tr><th>Data</th>`;
+  MEAS_F.forEach(f=>html+=`<th>${f.lbl}</th>`);html+=`<th></th></tr></thead><tbody>`;
+  rev.forEach(e=>{
+    html+=`<tr><td style="font-size:10.5px">${fmtDateShort(e.date)}</td>`;
+    MEAS_F.forEach(f=>html+=`<td><span class="mv">${e[f.id]||'—'}</span></td>`);
+    html+=`<td><button class="btn-d" onclick="delMeas('${e.date}')" style="padding:3px 7px;font-size:10px">✕</button></td></tr>`;
+  });
+  html+=`</tbody></table>`;el.innerHTML=html;
+}
+
+// ===== REPORTS =====
+function renderReports(){repMode='week';renderRepChips();renderRepContent()}
+function renderRepChips(){
+  let html=`<button class="chip${repMode==='week'?' on':''}" onclick="selRepMode('week')">📅 Semanal</button>
+             <button class="chip${repMode==='month'?' on':''}" onclick="selRepMode('month')">📆 Mensal</button>
+             <button class="chip${repMode==='year'?' on':''}" onclick="selRepMode('year')">📊 Anual</button>`;
+  if(repMode==='month'){
+    html+=`<div style="width:100%;margin-top:4px;display:flex;flex-wrap:wrap;gap:6px">`+
+      MONTHS.map((m,i)=>`<button class="chip${repMonthIdx===i?' on':''}" onclick="selRepMonth(${i})" style="font-size:11px;padding:4px 11px">${m.s}</button>`).join('')+
+      `</div>`;
+  }
+  document.getElementById('repChips').innerHTML=html;
+  document.getElementById('wkNav').style.display=repMode==='week'?'block':'none';
+}
+function selRepMode(m){repMode=m;if(m==='week')wkOffset=0;renderRepChips();renderRepContent()}
+function selRepMonth(i){repMonthIdx=i;renderRepChips();renderRepContent()}
+function chWeek(d){wkOffset+=d;renderRepChips();renderRepContent()}
+function renderRepContent(){
+  if(repMode==='week')renderWeekRep();
+  else if(repMode==='month')renderMonthRep(MONTHS[repMonthIdx]);
+  else renderYearRep();
+}
+
+// ===== COLLECT WEEK DATA =====
+function collectWeekData(wkStart){
+  let gym=0,ctrl=0,totalFuro=0,cons=0,supp=0,water=0;
+  let cal=0,prot=0,carb=0,fat=0,fib=0,macDays=0;
+  let dOk=0,dCtrl=0,dTotal=0,dCons=0,daysInRange=0;
+  const we=new Date(wkStart);we.setDate(we.getDate()+6);
+  const injs=ga('inj_logs').filter(l=>{const d=dateFromYMD(l.date);return d>=wkStart&&d<=we});
+  for(let i=0;i<7;i++){
+    const dd=new Date(wkStart);dd.setDate(wkStart.getDate()+i);
+    if(dd<minD||dd>maxD)continue;
+    daysInRange++;
+    const data=gd(dk(dd.getFullYear(),dd.getMonth()+1,dd.getDate()));
+    if(data.gym===true)gym++;
+    if(data.supps)supp+=Object.values(data.supps).filter(Boolean).length;
+    if(data.water)water+=Object.values(data.water).filter(Boolean).length;
+    const diet=data.diet||'';
+    if(diet==='ok')dOk++;
+    else if(diet==='ctrl'){dCtrl++;ctrl++}
+    else if(diet==='total'){dTotal++;totalFuro++}
+    else if(diet==='cons'){dCons++;cons++}
+    // Only ok+ctrl count toward macro averages
+    if((diet==='ok'||diet==='ctrl')&&data.macros?.c){cal+=data.macros.c;macDays++}
+    if((diet==='ok'||diet==='ctrl')&&data.macros?.p)prot+=data.macros.p;
+    if((diet==='ok'||diet==='ctrl')&&data.macros?.ch)carb+=data.macros.ch;
+    if((diet==='ok'||diet==='ctrl')&&data.macros?.f)fat+=data.macros.f;
+    if((diet==='ok'||diet==='ctrl')&&data.macros?.fb)fib+=data.macros.fb;
+  }
+  const furos=ctrl+totalFuro; // cons NOT counted
+  const sp=daysInRange>0?Math.round((supp/(SUPPS.length*daysInRange))*100):0;
+  const wa=daysInRange>0?Math.round((water*1000)/daysInRange):0;
+  const ac=macDays>0?Math.round(cal/macDays):0;
+  const ap=macDays>0?Math.round(prot/macDays):0;
+  const ach=macDays>0?Math.round(carb/macDays):0;
+  const af=macDays>0?Math.round(fat/macDays):0;
+  const afb=macDays>0?Math.round(fib/macDays):0;
+  return{gym,furos,cons,dOk,dCtrl,dTotal,dCons,sp,wa,ac,ap,ach,af,afb,macDays,injs,daysInRange};
+}
+
+function weekVerdict(d,gymGoal){
+  const{gym,furos,cons,ac,ap,wa}=d;
+  const gymOk=gym>=gymGoal,furoOk=furos<=1;
+  const positiveDays=d.dOk+cons;
+  if(gymOk&&furoOk&&positiveDays>=gymGoal)
+    return{cls:'ab-ok',msg:`✅ Semana excelente! Academia em dia, dieta controlada e consistência nos hábitos.`}
+  if(!gymOk&&!furoOk)
+    return{cls:'ab-crit',msg:`🚨 Semana abaixo da meta de academia (${gym}/${gymGoal}x) e com excesso de furos (${furos}). Ajustar planejamento urgentemente.`}
+  if(!gymOk)
+    return{cls:'ab-warn',msg:`⚠️ Academia abaixo da meta (${gym}/${gymGoal}x). Tente encaixar mais ${gymGoal-gym} treino${gymGoal-gym>1?'s':''} na próxima semana.`}
+  if(!furoOk)
+    return{cls:'ab-warn',msg:`⚠️ ${furos} furo${furos>1?'s':''} na dieta esta semana — acima da meta de 1. Reforçar planejamento alimentar.`}
+  return{cls:'ab-ok',msg:`✅ Boa semana! Resultados dentro das metas.`}
+}
+
+// ===== WEEKLY REPORT =====
+function renderWeekRep(){
+  const wkStart=getWkStart();
+  const wkEnd=new Date(wkStart);wkEnd.setDate(wkStart.getDate()+6);
+  const isCurrent=wkOffset===0;
+  document.getElementById('wkNavLabel').textContent=isCurrent?'Semana Atual':fmtDateRange(wkStart,wkEnd);
+
+  const d=collectWeekData(wkStart);
+  const gymGoal=Math.min(GYM_GOAL,d.daysInRange);
+  const verdict=weekVerdict(d,gymGoal);
+  const gymSt=d.gym>=gymGoal?'bg':d.gym>0?'by':'br';
+  const furoSt=d.furos<=1?'bg':d.furos===2?'by':'br';
+  const waterSt=d.wa>=3000?'bg':d.wa>=2000?'by':'br';
+
+  const el=document.getElementById('repContent');
+  el.innerHTML=`
+  <div class="wk-hero">
+    <div class="wk-hero-label">Relatório Semanal</div>
+    <div class="wk-hero-range">${fmtDateRange(wkStart,wkEnd)}</div>
+    <div class="wk-hero-sub">${d.daysInRange} dias avaliados${isCurrent?' · semana em curso':''}</div>
+  </div>
+
+  <div class="wk-score-grid">
+    <div class="wk-score-card">
+      <div class="wk-score-ico">🏋️</div>
+      <div class="wk-score-val" style="color:${d.gym>=gymGoal?'var(--grn)':d.gym>0?'var(--yel)':'var(--red)'}">${d.gym}</div>
+      <div class="wk-score-lbl">Treinos/${gymGoal}</div>
+    </div>
+    <div class="wk-score-card">
+      <div class="wk-score-ico">🍽️</div>
+      <div class="wk-score-val" style="color:${d.furos<=1?'var(--grn)':d.furos===2?'var(--yel)':'var(--red)'}">${d.furos}</div>
+      <div class="wk-score-lbl">Furos</div>
+    </div>
+    <div class="wk-score-card">
+      <div class="wk-score-ico">🟢</div>
+      <div class="wk-score-val" style="color:var(--mint2)">${d.cons}</div>
+      <div class="wk-score-lbl">Cons.</div>
+    </div>
+    <div class="wk-score-card">
+      <div class="wk-score-ico">💧</div>
+      <div class="wk-score-val" style="color:var(--tel)">${d.wa>0?(d.wa/1000).toFixed(1):'—'}</div>
+      <div class="wk-score-lbl">L/dia</div>
+    </div>
+  </div>
+
+  <div class="wk-verdict ${verdict.cls}">${verdict.msg}</div>
+
+  <!-- DIETA SEMANA -->
+  <div class="card">
+    <div class="ct"><em>🍽️</em> Dieta da Semana<div class="ct-ln"></div></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px">
+      <div style="background:var(--grn-lt);border-radius:var(--rs);padding:9px 4px;text-align:center;border:1px solid rgba(27,184,122,.2)">
+        <div style="font-size:20px;font-weight:900;color:var(--grn)">${d.dOk}</div>
+        <div style="font-size:8.5px;color:var(--grn);font-weight:800;text-transform:uppercase;margin-top:2px">Na dieta</div>
+      </div>
+      <div style="background:var(--mint);border-radius:var(--rs);padding:9px 4px;text-align:center;border:1px solid rgba(5,150,105,.2)">
+        <div style="font-size:20px;font-weight:900;color:var(--mint2)">${d.dCons}</div>
+        <div style="font-size:8.5px;color:var(--mint2);font-weight:800;text-transform:uppercase;margin-top:2px">Cons.</div>
+      </div>
+      <div style="background:var(--yel-lt);border-radius:var(--rs);padding:9px 4px;text-align:center;border:1px solid rgba(232,160,32,.2)">
+        <div style="font-size:20px;font-weight:900;color:var(--yel)">${d.dCtrl}</div>
+        <div style="font-size:8.5px;color:var(--yel);font-weight:800;text-transform:uppercase;margin-top:2px">F.ctrl</div>
+      </div>
+      <div style="background:var(--red-lt);border-radius:var(--rs);padding:9px 4px;text-align:center;border:1px solid rgba(232,76,76,.2)">
+        <div style="font-size:20px;font-weight:900;color:var(--red)">${d.dTotal}</div>
+        <div style="font-size:8.5px;color:var(--red);font-weight:800;text-transform:uppercase;margin-top:2px">F.total</div>
+      </div>
+    </div>
+    <div class="abox ${furoSt==='bg'?'ab-ok':furoSt==='by'?'ab-warn':'ab-crit'}">
+      ${d.furos<=1?`✅ ${d.furos} furo na semana — dentro da meta`:
+        `${d.furos===2?'⚠️':'🚨'} ${d.furos} furos — meta: máx. 1 por semana`}
+    </div>
+    ${d.cons>0?`<div class="abox ab-cons">🟢 ${d.cons} dia${d.cons>1?'s':''} consciente${d.cons>1?'s':''} — positivo de consistência!</div>`:''}
+  </div>
+
+  <!-- ACADEMIA -->
+  <div class="card">
+    <div class="ct"><em>🏋️</em> Academia<div class="ct-ln"></div></div>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
+      <div style="font-family:var(--fn2);font-size:44px;font-weight:600;color:${d.gym>=gymGoal?'var(--grn)':d.gym>0?'var(--yel)':'var(--red)'}">${d.gym}</div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--txt)">de ${gymGoal} treinos</div>
+        <div style="font-size:11px;color:var(--txt3);margin-top:2px">Meta: ${GYM_GOAL}x/semana</div>
+        <span class="badge ${gymSt}" style="margin-top:5px;display:inline-block">${d.gym>=gymGoal?'✓ Meta atingida':d.gym>0?`faltam ${gymGoal-d.gym}x`:'Sem treinos'}</span>
+      </div>
+    </div>
+    <div class="mbar" style="height:8px;border-radius:4px"><div class="mbarf" style="background:${d.gym>=gymGoal?'var(--grn)':'var(--yel)'};width:${Math.min(100,Math.round((d.gym/gymGoal)*100))}%;height:100%;border-radius:4px"></div></div>
+  </div>
+
+  <!-- MACROS -->
+  <div class="card">
+    <div class="ct"><em>🔢</em> Médias Nutricionais*<div class="ct-ln"></div></div>
+    ${d.macDays===0?`<div style="color:var(--txt3);font-size:13px;padding:4px 0;font-weight:600">Sem dados nutricionais registrados esta semana.</div>`:`
+      ${mRow('🔥 Calorias',d.ac,1800,'kcal')}
+      ${mRow('🥩 Proteína',d.ap,130,'g')}
+      ${mRow('🍚 Carbo',d.ach,165,'g')}
+      ${mRow('🥑 Gordura',d.af,70,'g')}
+      ${mRow('🌿 Fibras',d.afb,22,'g')}`}
+    <div style="font-size:10px;color:var(--txt3);margin-top:8px;font-weight:600">*Média de ${d.macDays} dia${d.macDays!==1?'s':''} com contagem — excluídos ${d.dTotal} furo${d.dTotal!==1?'s':''} total + ${d.dCons} dia${d.dCons!==1?'s':''} consciente${d.dCons!==1?'s':''}</div>
+  </div>
+
+  <!-- ÁGUA -->
+  <div class="card">
+    <div class="ct"><em>💧</em> Hidratação<div class="ct-ln"></div></div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div style="font-family:var(--fn2);font-size:38px;font-weight:600;color:var(--tel)">${d.wa>0?(d.wa/1000).toFixed(1):'—'}</div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--txt)">L por dia (média)</div>
+        <div style="font-size:11px;color:var(--txt3);margin-top:2px">Meta: 3,0 L/dia</div>
+        ${d.wa>0?`<span class="badge ${waterSt}" style="margin-top:5px;display:inline-block">${d.wa>=3000?'✓ Meta atingida':d.wa>=2000?'Próximo da meta':'Abaixo da meta'}</span>`:''}
+      </div>
+    </div>
+  </div>
+
+  <!-- MOUNJARO -->
+  <div class="card">
+    <div class="ct"><em>💉</em> Mounjaro na Semana<div class="ct-ln"></div></div>
+    ${d.injs.length?`
+      <div class="rstat"><span class="rstat-l">Aplicações</span><span class="rstat-v">${d.injs.length}x</span></div>
+      ${d.injs.map(l=>{const ds=[(l.doseUI?l.doseUI+' UI':''),(l.doseMG?l.doseMG+' mg':'')].filter(Boolean).join(' · ');
+        return`<div class="ilog" style="margin-top:7px"><div class="ilog-date">${fmtDate(l.date)}</div>
+        <div class="ilog-row"><div class="ilog-side">${l.side}</div><div class="ilog-dose">${ds||'—'}</div></div>
+        ${l.obs?`<div class="ilog-obs">${l.obs}</div>`:''}</div>`;}).join('')}`
+    :`<div style="color:var(--txt3);font-size:13px;font-weight:600">Nenhuma aplicação esta semana.</div>`}
+  </div>`;
+}
+
+// ===== MONTHLY REPORT =====
+function getMonthWeeksData(mo){
+  const weeks=[];
+  const dow=new Date(2026,mo.m-1,1).getDay()===0?6:new Date(2026,mo.m-1,1).getDay()-1;
+  let wStart=new Date(2026,mo.m-1,1-dow);
+  for(let w=0;w<6;w++){
+    const ws=new Date(wStart);ws.setDate(wStart.getDate()+w*7);
+    let gym=0,ctrl=0,total=0,cons=0,days=0;
+    for(let i=0;i<7;i++){
+      const dd=new Date(ws);dd.setDate(ws.getDate()+i);
+      if(dd.getMonth()+1!==mo.m)continue;days++;
+      const data=gd(dk(2026,mo.m,dd.getDate()));
+      if(data.gym===true)gym++;
+      if(data.diet==='ctrl')ctrl++;else if(data.diet==='total')total++;else if(data.diet==='cons')cons++;
+    }
+    if(days>0)weeks.push({w:w+1,gym,ctrl,total,cons,furos:ctrl+total,days});
+  }
+  return weeks;
+}
+
+function renderMonthRep(mo){
+  let gym=0,supp=0,water=0,cal=0,prot=0,carb=0,fat=0,fib=0,calDays=0,dData=0;
+  let dOk=0,dCtrl=0,dTotal=0,dCons=0;
+  for(let d=1;d<=mo.d;d++){
+    const data=gd(dk(2026,mo.m,d));
+    const has=data.gym!==undefined||(data.supps&&Object.values(data.supps).some(Boolean))||(data.water&&Object.values(data.water).some(Boolean))||data.diet;
+    if(has)dData++;
+    if(data.gym===true)gym++;
+    if(data.supps)supp+=Object.values(data.supps).filter(Boolean).length;
+    if(data.water)water+=Object.values(data.water).filter(Boolean).length;
+    const diet=data.diet||'';
+    if(diet==='ok')dOk++;else if(diet==='ctrl')dCtrl++;else if(diet==='total')dTotal++;else if(diet==='cons')dCons++;
+    if((diet==='ok'||diet==='ctrl')&&data.macros?.c){cal+=data.macros.c;calDays++}
+    if((diet==='ok'||diet==='ctrl')&&data.macros?.p)prot+=data.macros.p;
+    if((diet==='ok'||diet==='ctrl')&&data.macros?.ch)carb+=data.macros.ch;
+    if((diet==='ok'||diet==='ctrl')&&data.macros?.f)fat+=data.macros.f;
+    if((diet==='ok'||diet==='ctrl')&&data.macros?.fb)fib+=data.macros.fb;
+  }
+  const sp=Math.round((supp/(SUPPS.length*mo.d))*100);
+  const wa=Math.round((water*1000)/mo.d);
+  const ac=calDays>0?Math.round(cal/calDays):0;
+  const ap=calDays>0?Math.round(prot/calDays):0;
+  const ach=calDays>0?Math.round(carb/calDays):0;
+  const af=calDays>0?Math.round(fat/calDays):0;
+  const afb=calDays>0?Math.round(fib/calDays):0;
+  const gymOk=gym>=Math.floor(mo.d/7)*GYM_GOAL;
+  const suppOk=sp>=80,waterOk=wa>=2500,calOk=ac>=1620&&ac<=1980,protOk=ap>=120;
+  const furoOk=(dCtrl+dTotal)<=4;
+  const score=[gymOk,suppOk,waterOk,calOk,protOk,furoOk].filter(Boolean).length;
+  const emj=score>=5?'🏆':score>=3?'⭐':score>=2?'📈':'💪';
+  const injs=ga('inj_logs').filter(l=>{const d=new Date(l.date);return d.getMonth()+1===mo.m});
+  const weeks=getMonthWeeksData(mo);
+  const weekAlerts=weeks.map(w=>{
+    const parts=[];
+    if(w.furos<=1)parts.push(`<div class="abox ab-ok" style="margin-bottom:5px">✅ Sem.${w.w}: ${w.furos} furo — ok${w.cons>0?` · ${w.cons} dia${w.cons>1?'s':''} consciente`:''}</div>`);
+    else if(w.furos===2)parts.push(`<div class="abox ab-warn" style="margin-bottom:5px">⚠️ Sem.${w.w}: ${w.furos} furos — atenção!${w.cons>0?` · ${w.cons} dia${w.cons>1?'s':''} consciente`:''}</div>`);
+    else if(w.furos>=3)parts.push(`<div class="abox ab-crit" style="margin-bottom:5px">🚨 Sem.${w.w}: ${w.furos} furos — excedido!${w.cons>0?` · ${w.cons} dia${w.cons>1?'s':''} consciente`:''}</div>`);
+    if(w.days>=5){
+      if(w.gym>=GYM_GOAL)parts.push(`<div class="abox ab-ok" style="margin-bottom:5px">✅ Sem.${w.w}: ${w.gym}x academia — meta atingida</div>`);
+      else parts.push(`<div class="abox ab-warn" style="margin-bottom:5px">⚠️ Sem.${w.w}: ${w.gym}x academia — meta: ${GYM_GOAL}x</div>`);
+    }
+    return parts.join('');
+  }).join('');
+
+  const el=document.getElementById('repContent');
+  el.innerHTML=`
+  <div class="card">
+    <div style="text-align:center;padding:8px 0 14px">
+      <div style="font-size:44px">${emj}</div>
+      <div style="font-family:var(--fn2);font-size:21px;margin:7px 0 4px;font-weight:600">${mo.n} 2026</div>
+      <div style="font-size:12px;color:var(--txt3);font-weight:600">${dData} dias com dados de ${mo.d}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
+      <div style="background:var(--grn-lt);border-radius:var(--rs);padding:9px 5px;text-align:center">
+        <div style="font-size:20px;font-weight:900;color:var(--grn)">${dOk}</div>
+        <div style="font-size:8.5px;color:var(--grn);font-weight:800;text-transform:uppercase;margin-top:2px">Dieta</div>
+      </div>
+      <div style="background:var(--mint);border-radius:var(--rs);padding:9px 5px;text-align:center">
+        <div style="font-size:20px;font-weight:900;color:var(--mint2)">${dCons}</div>
+        <div style="font-size:8.5px;color:var(--mint2);font-weight:800;text-transform:uppercase;margin-top:2px">Cons.</div>
+      </div>
+      <div style="background:var(--yel-lt);border-radius:var(--rs);padding:9px 5px;text-align:center">
+        <div style="font-size:20px;font-weight:900;color:var(--yel)">${dCtrl}</div>
+        <div style="font-size:8.5px;color:var(--yel);font-weight:800;text-transform:uppercase;margin-top:2px">F.ctrl</div>
+      </div>
+      <div style="background:var(--red-lt);border-radius:var(--rs);padding:9px 5px;text-align:center">
+        <div style="font-size:20px;font-weight:900;color:var(--red)">${dTotal}</div>
+        <div style="font-size:8.5px;color:var(--red);font-weight:800;text-transform:uppercase;margin-top:2px">F.total</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct"><em>⚠️</em> Alertas Semanais<div class="ct-ln"></div></div>
+    ${weekAlerts||'<div style="color:var(--txt3);font-size:13px;padding:4px 0;font-weight:600">Sem dados suficientes ainda.</div>'}
+  </div>
+  <div class="card">
+    <div class="ct"><em>✅</em> O que foi bem<div class="ct-ln"></div></div>
+    ${gymOk?rR('🏋️',`Academia: ${gym}x no mês`,'bg'):''}
+    ${suppOk?rR('💊',`Suplementos: ${sp}%`,'bg'):''}
+    ${waterOk?rR('💧',`Hidratação: ${wa}ml/dia`,'bg'):''}
+    ${calOk?rR('🔥',`Calorias: ${ac}kcal média`,'bg'):''}
+    ${protOk?rR('🥩',`Proteína: ${ap}g média`,'bg'):''}
+    ${furoOk?rR('🍽️',`Furos: ${dCtrl+dTotal} — controlado`,'bg'):''}
+    ${dCons>0?rR('🟢',`${dCons} dia${dCons>1?'s':''} consciente${dCons>1?'s':''} — consistência positiva!`,'bcons'):''}
+    ${score===0?'<div style="color:var(--txt3);font-size:13px;padding:6px 0;font-weight:600">Comece a registrar seus dados!</div>':''}
+  </div>
+  <div class="card">
+    <div class="ct"><em>⚠️</em> O que melhorar<div class="ct-ln"></div></div>
+    ${!gymOk?rR('🏋️',`Academia: ${gym}x — meta ${Math.floor(mo.d/7)*GYM_GOAL}x`,'br'):''}
+    ${!suppOk?rR('💊',`Suplementos: ${sp}% — meta 80%+`,'br'):''}
+    ${!waterOk?rR('💧',`Água: ${wa}ml — meta 2.500ml+`,'br'):''}
+    ${!calOk?rR('🔥',`Calorias: ${ac}kcal — meta 1.620–1.980`,'by'):''}
+    ${!protOk?rR('🥩',`Proteína: ${ap}g — meta 120g+`,'by'):''}
+    ${!furoOk?rR('🍽️',`Furos: ${dCtrl+dTotal} — reduza!`,'br'):''}
+    ${score>=6&&dCons>0?'<div style="color:var(--grn);font-size:13px;padding:6px 0;font-weight:700">🎉 Mês excelente!</div>':''}
+  </div>
+  <div class="card">
+    <div class="ct"><em>📊</em> Médias vs Meta*<div class="ct-ln"></div></div>
+    ${mRow('🔥 Calorias',ac,1800,'kcal')}${mRow('🥩 Proteína',ap,130,'g')}
+    ${mRow('🍚 Carbo',ach,165,'g')}${mRow('🥑 Gordura',af,70,'g')}
+    ${mRow('🌿 Fibras',afb,22,'g')}
+    <div class="rstat"><span class="rstat-l">💧 Água média/dia</span><span class="rstat-v">${wa} ml</span></div>
+    <div style="font-size:10px;color:var(--txt3);margin-top:7px;font-weight:600">*Apenas dias com contagem. Excluídos: ${dTotal} furo${dTotal!==1?'s':''} total + ${dCons} dia${dCons!==1?'s':''} consciente${dCons!==1?'s':''}</div>
+  </div>
+  ${injs.length?`<div class="card">
+    <div class="ct"><em>💉</em> Mounjaro em ${mo.n}<div class="ct-ln"></div></div>
+    <div class="rstat"><span class="rstat-l">Aplicações</span><span class="rstat-v">${injs.length}x</span></div>
+    ${injs.map(l=>{const ds=[(l.doseUI?l.doseUI+' UI':''),(l.doseMG?l.doseMG+' mg':'')].filter(Boolean).join(' · ');
+      return`<div class="ilog" style="margin-top:7px"><div class="ilog-date">${fmtDate(l.date)}</div>
+      <div class="ilog-row"><div class="ilog-side">${l.side}</div><div class="ilog-dose">${ds||'—'}</div></div>
+      ${l.obs?`<div class="ilog-obs">${l.obs}</div>`:''}</div>`;}).join('')}
+  </div>`:''}`;
+}
+
+// ===== ANNUAL REPORT =====
+function renderYearRep(){
+  const wLogs=ga('w_logs');
+  const first=wLogs.length?wLogs[0].val:99.5,curr=wLogs.length?wLogs[wLogs.length-1].val:99.5;
+  const injTotal=ga('inj_logs').length;
+  let totalGym=0,totalFCtrl=0,totalFTot=0,totalCons=0;
+  const mStats=MONTHS.map(mo=>{
+    let gym=0,supp=0,water=0,cal=0,prot=0,calDays=0,dOk=0,dCtrl=0,dTotal=0,dCons=0;
+    for(let d=1;d<=mo.d;d++){
+      const data=gd(dk(2026,mo.m,d));
+      if(data.gym===true)gym++;
+      if(data.supps)supp+=Object.values(data.supps).filter(Boolean).length;
+      if(data.water)water+=Object.values(data.water).filter(Boolean).length;
+      const diet=data.diet||'';
+      if(diet==='ok')dOk++;else if(diet==='ctrl')dCtrl++;else if(diet==='total')dTotal++;else if(diet==='cons')dCons++;
+      if((diet==='ok'||diet==='ctrl')&&data.macros?.c){cal+=data.macros.c;calDays++}
+      if((diet==='ok'||diet==='ctrl')&&data.macros?.p)prot+=data.macros.p;
+    }
+    totalGym+=gym;totalFCtrl+=dCtrl;totalFTot+=dTotal;totalCons+=dCons;
+    const sp=Math.round((supp/(SUPPS.length*mo.d))*100);
+    const wa=Math.round((water*1000)/mo.d);
+    const ac=calDays>0?Math.round(cal/calDays):0;
+    const ap=calDays>0?Math.round(prot/calDays):0;
+    const weeks=getMonthWeeksData(mo);
+    const alertWeeks=weeks.filter(w=>w.days>=5&&(w.gym<GYM_GOAL||w.furos>1)).length;
+    return{mo,gym,sp,wa,ac,ap,dOk,dCtrl,dTotal,dCons,alertWeeks};
+  });
+  const el=document.getElementById('repContent');
+  el.innerHTML=`
+  <div class="card">
+    <div style="text-align:center;padding:8px 0 14px">
+      <div style="font-size:44px">📅</div>
+      <div style="font-family:var(--fn2);font-size:22px;margin:8px 0 4px;font-weight:600">Relatório Anual 2026</div>
+      <div style="font-size:12px;color:var(--txt3);font-weight:600">Jun → Dez · Visão completa</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct"><em>⚖️</em> Evolução do Peso<div class="ct-ln"></div></div>
+    <div class="rstat"><span class="rstat-l">Peso inicial</span><span class="rstat-v">${first.toFixed(1)} kg</span></div>
+    <div class="rstat"><span class="rstat-l">Peso atual</span><span class="rstat-v">${curr.toFixed(1)} kg</span></div>
+    <div class="rstat"><span class="rstat-l">Total perdido</span><span class="rstat-v" style="color:var(--grn)">-${Math.max(0,first-curr).toFixed(1)} kg</span></div>
+    <div class="rstat"><span class="rstat-l">Falta para 83kg</span><span class="rstat-v" style="color:var(--yel)">${Math.max(0,curr-83).toFixed(1)} kg</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><em>📊</em> Hábitos do Ano<div class="ct-ln"></div></div>
+    <div class="rstat"><span class="rstat-l">🏋️ Total de treinos</span><span class="rstat-v">${totalGym}x</span></div>
+    <div class="rstat"><span class="rstat-l">🟢 Dias conscientes</span><span class="rstat-v" style="color:var(--mint2)">${totalCons}</span></div>
+    <div class="rstat"><span class="rstat-l">⚠️ Furos controlados</span><span class="rstat-v" style="color:var(--yel)">${totalFCtrl}</span></div>
+    <div class="rstat"><span class="rstat-l">🚨 Furos totais</span><span class="rstat-v" style="color:var(--red)">${totalFTot}</span></div>
+    <div class="rstat"><span class="rstat-l">💉 Aplicações Mounjaro</span><span class="rstat-v">${injTotal}x</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><em>📅</em> Por Mês<div class="ct-ln"></div></div>
+    ${mStats.map(s=>{
+      const gymOk=s.gym>=Math.floor(s.mo.d/7)*GYM_GOAL;
+      const furoMes=s.dCtrl+s.dTotal,furoOk=furoMes<=4;
+      const alerts=s.alertWeeks>0?`<span class="badge br" style="margin-left:5px">⚠️${s.alertWeeks}sem</span>`:'';
+      return`<div style="padding:10px 0;border-bottom:1px solid var(--bdr)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+          <div style="font-weight:800;font-size:14px">${s.mo.n}${alerts}</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">
+            <span class="badge ${gymOk?'bg':'br'}">🏋️${s.gym}x</span>
+            <span class="badge ${furoOk?'bg':'br'}">🍽️${furoMes}f</span>
+            ${s.dCons>0?`<span class="badge bcons">🟢${s.dCons}</span>`:''}
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--txt3);display:flex;gap:10px;flex-wrap:wrap;font-weight:600">
+          <span>✅${s.dOk}d</span><span>🟢${s.dCons}d</span><span>⚠️${s.dCtrl}d</span><span>🚨${s.dTotal}d</span>
+          <span>🔥${s.ac}kcal</span><span>🥩${s.ap}g</span>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+// ===== HELPERS =====
+function rR(ico,lbl,cls){
+  const badge=cls==='bg'?'✓ ok':cls==='br'?'⚠️ atenção':cls==='bcons'?'🟢 positivo':'! ajustar';
+  return`<div class="rrow"><div class="rrow-ico">${ico}</div><div class="rrow-lbl">${lbl}</div><span class="badge ${cls}">${badge}</span></div>`;
+}
+function mRow(lbl,avg,target,unit){
+  const ok=avg>=target*.9&&avg<=target*1.1,hi=avg>target*1.1;
+  const cls=ok?'bg':hi?'br':'by',status=ok?'Ok':hi?'Alto':'Baixo';
+  return`<div class="rstat">
+    <span class="rstat-l">${lbl}</span>
+    <span class="rstat-v">${avg||'—'}${avg?' '+unit:''} <span class="badge ${cls}" style="margin-left:4px">${avg?status:'sem dados'}</span></span>
+  </div>`;
+}
+
+// ===== INIT =====
+function init(){
+  const ts=todayStr();
+  document.getElementById('idate').value=ts;
+  document.getElementById('wdate').value=ts;
+  document.getElementById('mdate').value=ts;
+  renderDaily();
+}
+init();
+</script>
+</body>
+</html>
